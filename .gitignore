@@ -1,0 +1,22 @@
+# Local-only files
+AGENTS.md
+CLAUDE.md
+CLAUDE.local.md
+.claude/
+
+# Publication review workspace (sanitized copies and comparison output)
+.review/
+
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+
+# Lean build output and fetched dependencies
+lean/.lake/

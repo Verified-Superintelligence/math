@@ -1,0 +1,30 @@
+name: Certificates
+
+on:
+  push:
+    paths: ["certificates/**", "determinants-16/**", "five-bounds/**", "grid-39/**", "six-bounds/**", ".github/workflows/certificates.yml"]
+  pull_request:
+    paths: ["certificates/**", "determinants-16/**", "five-bounds/**", "grid-39/**", "six-bounds/**", ".github/workflows/certificates.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.8", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Check every sequence
+        run: python3 certificates/verify.py
+      - name: Check the commands cited by the released versions
+        run: |
+          python3 determinants-16/verify.py
+          python3 grid-39/verify.py
+          python3 five-bounds/verify.py
+          sh six-bounds/verify.sh

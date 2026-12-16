@@ -1,0 +1,25 @@
+name = "VSI"
+version = "0.1.0"
+license = "Apache-2.0"
+defaultTargets = ["VSI", "Challenges"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+# Released formalizations. Every module under VSI/ is built.
+[[lean_lib]]
+name = "VSI"
+globs = ["VSI.+"]
+
+# Self-contained challenge statements. They import Mathlib only and state each
+# target with `sorry`; the proofs are in the VSI library under the same names.
+[[lean_lib]]
+name = "Challenges"
+globs = ["Challenges.+"]

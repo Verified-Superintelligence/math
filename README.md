@@ -1,65 +1,90 @@
 # Verified Superintelligence · Mathematics
 
-Mathematical results by Devin Liu at Verified Superintelligence. Each publication links to a versioned Zenodo record with the evidence needed to check its claims.
+Released mathematical results by Devin Liu at Verified Superintelligence, Inc.: preprints, computational certificates and Lean formalizations. Each entry links to a versioned publication and to the evidence for checking it offline.
 
-## Exact results
+## Catalogue
 
-### [The extremal determinants of Hessenberg–Toeplitz matrices at order 16](https://doi.org/10.5281/zenodo.25125745)
+| Research | Area | Preprint | Certificates | Lean | Palomar |
+| --- | --- | --- | --- | --- | --- |
+| Extremal determinants of Hessenberg–Toeplitz matrices at order 16 | Linear algebra | [hessenberg-toeplitz](preprints/hessenberg-toeplitz/) · [v1.2](https://doi.org/10.5281/zenodo.25125745) | [determinants-16/](determinants-16/) | — | — |
+| New bounds for six OEIS sequences | Combinatorics | [Dataset v1.0](https://doi.org/10.5281/zenodo.25162849) | [six-bounds/](six-bounds/) | — | — |
+| Improved bounds for five extremal problems in the OEIS | Combinatorics, additive number theory | [five-oeis-extremal-bounds](preprints/five-oeis-extremal-bounds/) · [v1](https://doi.org/10.5281/zenodo.25098600) | [five-bounds/](five-bounds/) | — | — |
+| A 39-point subset of the 15 × 15 grid with no isosceles right triangle | Discrete geometry | [isosceles-right-triangle-free-grid](preprints/isosceles-right-triangle-free-grid/) · [v1](https://doi.org/10.5281/zenodo.25073611) | [grid-39/](grid-39/) | — | — |
+| Union-free families on 12 and 13 points: block packing and two lower bounds | Combinatorics | [union-free-families](preprints/union-free-families/) · [v1](https://doi.org/10.5281/zenodo.25262582) | — | [lean/](lean/) | — |
 
-Preprint · December 12, 2026 · Version 1.2
+A dash means that nothing has been released in that column.
 
-Consider 16 × 16 upper Hessenberg–Toeplitz matrices whose subdiagonal value and 16 first-row entries form a permutation of 1 through 17. Both determinant extrema occur with subdiagonal 17.
+## Status of each result
 
-| Extremum | Determinant |
-| --- | ---: |
-| Maximum | 13,377,431,219,985,545,367,319 |
-| Minimum | −1,284,359,304,147,477,053,976 |
+### Published
 
-Two independent implementations agreed on both extrema for each of the 17 possible subdiagonal values. The maximum confirms [Malcolm McBratney’s earlier result](https://doi.org/10.5281/zenodo.25084620). The proposed formula for [A403325](https://oeis.org/A403325) for all n ≥ 11 remains a conjecture.
+All five entries above are public on Zenodo with a DOI: four preprints and one dataset.
 
-## Bounds and certificates
+### Computationally certified
 
-The tables use the notation of the [On-Line Encyclopedia of Integer Sequences](https://oeis.org/) (OEIS). Each sequence link gives the problem definition. A witness establishes the stated bound and leaves open whether it is optimal.
+A witness establishes a one-sided bound. It leaves open whether the bound is optimal.
 
-### [New bounds for six OEIS sequences, with checkable witnesses](https://doi.org/10.5281/zenodo.25162849)
+| Sequence | Certified bound | Certificate |
+| --- | --- | --- |
+| [A403325](https://oeis.org/A403325), [A403326](https://oeis.org/A403326) | The order-16 maximum 13,377,431,219,985,545,367,319 and minimum −1,284,359,304,147,477,053,976 are attained. Extremality rests on the enumeration in the preprint. | [certificates/A403325/](certificates/A403325/), [certificates/A403326/](certificates/A403326/) |
+| [A296994](https://oeis.org/A296994) | a(21) ≥ 100. Also a(21) ≤ 101, assuming a(16) = 61. | [certificates/A296994/](certificates/A296994/) |
+| [A228882](https://oeis.org/A228882) | a(10) ≥ 271 | [certificates/A228882/](certificates/A228882/) |
+| [A226220](https://oeis.org/A226220) | a(11) ≥ 149 at p = 31 | [certificates/A226220/](certificates/A226220/) |
+| [A399997](https://oeis.org/A399997) | a(18) ≥ 131, a(19) ≥ 145, a(21) ≥ 178 | [certificates/A399997/](certificates/A399997/) |
+| [A255981](https://oeis.org/A255981) | a(8) ≥ 30 | [certificates/A255981/](certificates/A255981/) |
+| [A271449](https://oeis.org/A271449) | a(8) ≥ 23 | [certificates/A271449/](certificates/A271449/) |
+| [A350547](https://oeis.org/A350547) | a(9) ≥ 61 | [certificates/A350547/](certificates/A350547/) |
+| [A365621](https://oeis.org/A365621) | a(9) ≤ 47 | [certificates/A365621/](certificates/A365621/) |
+| [A398429](https://oeis.org/A398429) | a(17) ≥ 96 | [certificates/A398429/](certificates/A398429/) |
+| [A309370](https://oeis.org/A309370) | a(10) ≥ 67, a(11) ≥ 93 | [certificates/A309370/](certificates/A309370/) |
+| [A400437](https://oeis.org/A400437) | a(40) ≥ 30 | [certificates/A400437/](certificates/A400437/) |
+| [A271906](https://oeis.org/A271906) | a(15) ≥ 39 | [certificates/A271906/](certificates/A271906/) |
 
-Dataset · December 13, 2026 · Version 1.0
+### Lean-verified
 
-A witness for **A296994** rules out the previously listed value of 98. A separate fractional-cover certificate narrows the possible values to 100 or 101, assuming the OEIS value a(16) = 61. The lower bound of 100 holds independently of that assumption.
+Formalizations live in [`lean/`](lean/) with a pinned Lean toolchain and Mathlib.
 
-| Sequence | Published bound |
+| Sequence | Verified statement | Lean |
+| --- | --- | --- |
+| [A347025](https://oeis.org/A347025) | The block packing theorem for union-free families, a(12) ≥ 1034 and a(13) ≥ 1958 | [lean/](lean/) |
+
+### Palomar-registered
+
+None yet.
+
+### Open conjectures
+
+- The formula proposed for [A403325](https://oeis.org/A403325) for all n ≥ 11 in the Hessenberg–Toeplitz preprint.
+- Whether [A296994](https://oeis.org/A296994)(21) is 100 or 101, given a(16) = 61.
+
+## Verification
+
+From the repository root, with Python 3.8 or later. All checks use the standard library and exit with status zero on success.
+
+```sh
+python3 certificates/verify.py
+```
+
+This runs the checker for every sequence and prints `ALL OK`. The commands cited by the released versions still work and print the same output as before:
+
+```sh
+python3 determinants-16/verify.py
+python3 grid-39/verify.py
+python3 five-bounds/verify.py
+sh six-bounds/verify.sh
+```
+
+## Layout
+
+| Path | Contents |
 | --- | --- |
-| [A296994](https://oeis.org/A296994) | 100 ≤ a(21) ≤ 101 |
-| [A228882](https://oeis.org/A228882) | a(10) ≥ 271 |
-| [A226220](https://oeis.org/A226220) | a(11) ≥ 149 at p = 31 |
-| [A399997](https://oeis.org/A399997) | a(18) ≥ 131, a(19) ≥ 145, a(21) ≥ 178 |
-| [A255981](https://oeis.org/A255981) | a(8) ≥ 30 |
-| [A271449](https://oeis.org/A271449) | a(8) ≥ 23 |
+| `preprints/` | One directory per preprint, named for its mathematics, with the deposited PDF |
+| `certificates/` | Witnesses and checkers grouped by OEIS sequence |
+| `lean/` | Lean library `VSI`, self-contained challenge statements and submission metadata |
+| `determinants-16/`, `five-bounds/`, `grid-39/`, `six-bounds/` | Publication directories cited by the released versions. Their READMEs map each former file to its place in `certificates/`, and their verification scripts still run. |
 
-To check the certificates, extract the dataset and run `sh verify.sh` from the extracted directory. The checkers use only the Python 3 standard library.
+`sh six-bounds/verify.sh` also requires a POSIX shell.
 
-### [Improved bounds for five small extremal problems in the OEIS, with explicit witnesses](https://doi.org/10.5281/zenodo.25098600)
+## Citation and reuse
 
-Preprint · December 11, 2026 · Version 1
-
-The archive includes six witnesses and Python verification scripts.
-
-| Sequence | Published bound |
-| --- | --- |
-| [A350547](https://oeis.org/A350547) | a(9) ≥ 61 |
-| [A365621](https://oeis.org/A365621) | a(9) ≤ 47 |
-| [A398429](https://oeis.org/A398429) | a(17) ≥ 96 |
-| [A309370](https://oeis.org/A309370) | a(10) ≥ 67, a(11) ≥ 93 |
-| [A400437](https://oeis.org/A400437) | a(40) ≥ 30 |
-
-### [A 39-point subset of the 15 × 15 grid with no isosceles right triangle](https://doi.org/10.5281/zenodo.25073611)
-
-Preprint · December 10, 2026 · Version 1
-
-No three of the 39 points form an isosceles right triangle in any orientation. This raises the lower bound for [A271906](https://oeis.org/A271906) at n = 15 from 38 to **39**.
-
-[Explore the construction](https://verifiedsi.co/research/right-isosceles/) or check it directly. For each ordered pair of distinct points, rotate the second point 90° counterclockwise about the first and confirm that the result lies outside the set. The 39 × 38 = 1,482 checks cover every possible triangle.
-
-## Citation
-
-Please cite the DOI of the specific preprint or dataset linked above. Each Zenodo record provides the citation and license for that release.
+Cite the version linked in the catalogue. [CITATION.cff](CITATION.cff) lists the DOIs. Publications, certificate data and the verification materials released with them are available under [Creative Commons Attribution 4.0 International](LICENSES/CC-BY-4.0.md). Other code, including the Lean sources, is under the [Apache License 2.0](LICENSE). Each publication directory credits the source and identifies changes.

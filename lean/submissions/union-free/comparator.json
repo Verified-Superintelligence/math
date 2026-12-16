@@ -1,0 +1,9 @@
+{
+  "challenge_module": "Challenges.UnionFree",
+  "solution_module": "VSI.Combinatorics.UnionFree.Bounds",
+  "theorem_names": [
+    "VSI.Combinatorics.UnionFree.block_packing",
+    "VSI.Combinatorics.UnionFree.initial_bounds"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

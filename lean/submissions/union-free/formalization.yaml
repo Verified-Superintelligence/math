@@ -1,0 +1,86 @@
+# Palomar metadata for the union-free families formalization.
+version: v0.4
+
+project:
+  name: "Union-free families on 12 and 13 points: block packing and two lower bounds"
+  description: >-
+    A family of nonempty subsets of an n-point set is union-free if no member is the union of
+    a nonempty family of other members, of any size. We formalize two results in Lean 4 with
+    Mathlib. The block packing theorem states that union-free families living inside blocks
+    can be combined with every k-set contained in no block, provided members from distinct
+    blocks are incomparable and their union has more than k points. As an application we
+    prove that there are union-free families of at least 1034 sets on 12 points and at least
+    1958 sets on 13 points. The 12-point family uses 22 six-sets that pairwise meet in at most
+    3 points: it consists of the 132 five-subsets of those blocks and the other 902 six-sets.
+    The 13-point family embeds it and adds the 924 seven-sets through the new point. Both
+    statements are lower bounds. No upper bound, optimality or priority is claimed.
+  authors:
+    - Devin Liu
+  license: Apache-2.0
+  responsible_maintainers:
+    - Devin Liu
+
+classification:
+  arxiv:
+    - math.CO
+  msc2020:
+    - 05D05
+
+sources:
+  - title: "Union-free families on 12 and 13 points: block packing and two lower bounds"
+    type: preprint
+    relationship: formalizes
+    authors:
+      - Devin Liu
+    id: "doi:10.5281/zenodo.25262582"
+    location: "https://doi.org/10.5281/zenodo.25262582"
+    note: >-
+      Preprint with the first public presentation of the argument, by the author of this
+      formalization. The statements and proofs are a strict subset of a longer manuscript by the author that is
+      unreleased and cannot be independently confirmed. Nothing here depends on it.
+  - title: "OEIS A347025"
+    type: web discussion
+    relationship: background
+    location: "https://oeis.org/A347025"
+    note: >-
+      Sequence entry for the maximum size of a union-free family. It lists exact values up
+      to 7 points. Its lower bound formula evaluates to 956 on 12 points and 1770 on 13.
+  - title: "Union-free families of subsets"
+    type: paper
+    relationship: background
+    authors:
+      - A. Loo
+    id: "arXiv:1511.00170"
+    note: "Recursive bounds and a table of lower bounds: 936 on 12 points, 1738 on 13."
+  - title: "Bounds for binary constant weight codes"
+    type: web discussion
+    relationship: background
+    authors:
+      - A. E. Brouwer
+    location: "https://aeb.win.tue.nl/codes/Andw.html"
+    note: >-
+      All six-sets together with a constant-weight code of five-sets at distance 4 form a
+      union-free family on 12 points. With A(12,4,5) = 80 this gives 1004, and adding the
+      seven-sets through a new point gives 1928 on 13 points. These are the largest earlier
+      lower bounds known to us. The literature search was carried out by AI agents and was
+      not exhaustive, so novelty is not established.
+
+automation:
+  methods:
+    - method: agent
+      models:
+        - Anthropic Claude
+        - OpenAI Codex
+  notes: >-
+    AI agents found the construction, developed the proof, wrote the Lean code, searched the
+    literature and compared the challenge statements with the informal claims. The author
+    directed the work.
+
+review:
+  status: "No complete human review of the Lean proof. Statements reviewed by AI only."
+  notes: >-
+    The author directed the research. AI agents (Anthropic Claude models and OpenAI Codex)
+    found the construction, developed the proof, wrote the Lean code and compared the
+    challenge statements with the informal claims in two separate AI reviews. The author has
+    not yet read every proof step. The Lean kernel checks the proofs. The Lean sources are
+    licensed under Apache-2.0. The preprint is licensed under CC BY 4.0.

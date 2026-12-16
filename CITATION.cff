@@ -1,0 +1,56 @@
+cff-version: 1.2.0
+message: >-
+  To cite a specific result, cite the DOI of its preprint or dataset as
+  listed in README.md. Use this entry to cite the repository as a whole.
+title: "Verified Superintelligence · Mathematics"
+type: dataset
+authors:
+  - family-names: Liu
+    given-names: Devin
+    affiliation: "Verified Superintelligence, Inc."
+repository-code: "https://github.com/Verified-Superintelligence/math"
+license:
+  - Apache-2.0
+  - CC-BY-4.0
+keywords:
+  - mathematics
+  - combinatorics
+  - computational certificates
+  - OEIS
+  - Lean
+references:
+  - type: article
+    title: "The extremal determinants of Hessenberg–Toeplitz matrices at order 16"
+    authors:
+      - family-names: Liu
+        given-names: Devin
+    year: 2026
+    doi: 10.5281/zenodo.25125745
+  - type: data
+    title: "New bounds for six OEIS sequences, with checkable witnesses"
+    authors:
+      - family-names: Liu
+        given-names: Devin
+    year: 2026
+    doi: 10.5281/zenodo.25162849
+  - type: article
+    title: "Improved bounds for five small extremal problems in the OEIS, with explicit witnesses"
+    authors:
+      - family-names: Liu
+        given-names: Devin
+    year: 2026
+    doi: 10.5281/zenodo.25098600
+  - type: article
+    title: "A 39-point subset of the 15 × 15 grid with no isosceles right triangle"
+    authors:
+      - family-names: Liu
+        given-names: Devin
+    year: 2026
+    doi: 10.5281/zenodo.25073611
+  - type: article
+    title: "Union-free families on 12 and 13 points: block packing and two lower bounds"
+    authors:
+      - family-names: Liu
+        given-names: Devin
+    year: 2026
+    doi: 10.5281/zenodo.25262582

@@ -1,0 +1,44 @@
+name: Lean
+
+on:
+  push:
+    paths: ["lean/**", ".github/workflows/lean.yml"]
+  pull_request:
+    paths: ["lean/**", ".github/workflows/lean.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: lean
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan and bubblewrap
+        run: |
+          sudo apt-get update && sudo apt-get install -y bubblewrap
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch the Mathlib build cache
+        run: lake exe cache get
+      - name: Build
+        run: lake build
+      - name: Axioms
+        run: |
+          lake env lean Axioms.lean | tee axioms.txt
+          ! grep -v "depends on axioms: \[propext, Classical.choice, Quot.sound\]$" axioms.txt
+      - name: Source rules
+        run: |
+          for f in $(git ls-files '*.lean'); do
+            [ "$(head -n 1 "$f")" = "module" ] || { echo "$f: missing module header"; exit 1; }
+            [ "$(wc -l < "$f")" -le 10000 ] || { echo "$f: over 10,000 lines"; exit 1; }
+          done
+          ! grep -rnE "native_decide|^axiom " --include='*.lean' VSI Challenges
+      - name: Comparator, with every bundled external kernel
+        run: |
+          for config in submissions/*/comparator.json; do
+            lake comparator --config "$config" --paranoid
+          done
