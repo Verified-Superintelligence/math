@@ -4,7 +4,7 @@ Devin Liu · Verified Superintelligence, Inc. · 2026-12-13 · Dataset v1.0
 
 [doi:10.5281/zenodo.25162849](https://doi.org/10.5281/zenodo.25162849) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
-The 100-point construction rules out the value 98 listed for A296994(21) on December 13, 2026. Only the upper bound depends on a prior term. None of the eight witnesses establishes optimality.
+The 100-point construction rules out the value 98 listed for A296994(21) on December 13, 2026. On December 27, 2026, [OEIS approved the removal of 98](https://oeis.org/history?seq=A296994). The entry now lists both bounds in the comments. Only the upper bound depends on a prior term. None of the eight witnesses establishes optimality.
 
 | Sequence | Construction | Witnessed lower bound |
 | --- | --- | --- |

@@ -20,6 +20,8 @@ A dash means that nothing has been released in that column.
 
 All five entries above are public on Zenodo with a DOI: four preprints and one dataset.
 
+[OEIS A296994](https://oeis.org/A296994) now cites the six-sequence dataset and the [verification programs](certificates/A296994/). On [December 27, 2026](https://oeis.org/history?seq=A296994), OEIS approved Devin Liu’s correction removing 98 as the value of a(21). The exact value remains open.
+
 ### Computationally certified
 
 A witness establishes a one-sided bound. It leaves open whether the bound is optimal.
